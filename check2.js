@@ -1,4 +1,4 @@
-const fs=require('fs'),K=require(__dirname+'/vendor/katex.min.js');eval(['viz','mat','num','ode','media','book'].map(f=>fs.readFileSync(__dirname+'/src/'+f+'.js','utf8')).join('\n')+';Object.assign(globalThis,{UN,BL,BP,QS,BM,RD})');
+const fs=require('fs'),K=require(__dirname+'/vendor/katex.min.js');eval(['viz','mat','num','ode','media','book'].map(f=>fs.readFileSync(__dirname+'/src/'+f+'.js','utf8')).join('\n')+';Object.assign(globalThis,{UN,BL,BP,QS,BM,RD,BX,BQ})');
 let bad=0;const no=(...a)=>{bad++;console.log(...a)},tex=(s,w)=>{if((s.match(/\$/g)||[]).length%2)no('odd $',w,s);s.replace(/\$([^$]+)\$/g,(m,t)=>{try{K.renderToString(t,{throwOnError:true,output:'mathml'})}catch(e){no(w,e.message.slice(0,140))}})};
 for(const u of UN){const S=BL[u.id].map(s=>s[0]),q=QS[u.id].split(' ');if(q.length!=4||q.some(x=>!S.includes(x)))no('sections',u.id,S,q);
 for(const s of BL[u.id]){s[3].forEach(t=>tex(t,u.id+s[0]));if(s[4])tex('$'+s[4]+'$',u.id+s[0]);if(s[3].some(t=>!t))no('empty',u.id,s[0]);const pg=(BM[u.c]?BM[u.c].s[u.id]:RD[u.id]).map(x=>x[1]);if(!pg.includes(s[2]))console.log('page not in reader list',u.id,s[0],s[2])}
