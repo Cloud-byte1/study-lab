@@ -24,7 +24,7 @@ Classes: ${Object.keys(C).map(c=>`${c} = ${C[c][0]}, ${C[c][1]} (${UN.filter(u=>
 Assignments on their calendar: ${ev.length?ev.map(e=>`${e.id} = ${e.title} [${e.course}] due ${e.due}`).join('\n'):'none yet'}
 Files:\n${L.map((f,i)=>`#${i} name: ${f.path}\n"""${f.text?f.text.slice(0,1800):'(scanned or handwritten'+(one?', attached':'')+')'}"""`).join('\n')}
 Reply with only a JSON array, one item per file: {"i":0,"class":"mat, num, ode or oth","label":"course code or name if oth","kind":"syllabus, hw, guide, slides, notes, solution or other","title":"specific title, under 9 words","assignment":"matching assignment id or null","sure":true}
-"hw" is work to hand in. "other" is anything that isn't course material to study. Set "sure" to false if the class is a guess.`,{files:one?await fileParts([L[0].file]):[]});
+"hw" is work to hand in. "other" is anything that isn't course material to study. Set "sure" to false if the class is a guess.`,{files:one?await fileParts([L[0].file]):[],quick:1});
  return L.map((f,i)=>{const x=(Array.isArray(r)?r:[]).find(x=>+x.i==i)||{},code=codeOf(f.path+' '+(f.text||'').slice(0,3000)),e=ev.find(e=>e.id==x.assignment),c=code||(e?hwC(e):C[x.class]?x.class:'oth');return{c,sure:!!code||!!e||x.sure!==false&&!!x.class,label:c=='oth'?str(x.label||e?.course||'',60):'',kind:['syllabus','hw','guide','slides','notes','solution','other'].includes(x.kind)?x.kind:'guide',title:str(x.title||f.name.replace(/\.\w+$/,''),90),ev:e&&(c==hwC(e))?e:null}})}
 const autoLeft=()=>{const b=D.inbox?.b;return DAYMAX-(b?.d==ds()?b.n:0)},spend=()=>{const b=D.inbox?.b,n=b?.d==ds()?b.n+1:1;put('inbox',{at:Date.now(),l:box(),b:{d:ds(),n}})};
 /* a set can be built later, or on another device, from the saved text or the saved file */
