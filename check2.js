@@ -1,0 +1,6 @@
+const fs=require('fs'),K=require(__dirname+'/vendor/katex.min.js');eval(['viz','mat','num','ode','media','book'].map(f=>fs.readFileSync(__dirname+'/src/'+f+'.js','utf8')).join('\n')+';Object.assign(globalThis,{UN,BL,BP,QS,BM,RD})');
+let bad=0;const no=(...a)=>{bad++;console.log(...a)},tex=(s,w)=>{if((s.match(/\$/g)||[]).length%2)no('odd $',w,s);s.replace(/\$([^$]+)\$/g,(m,t)=>{try{K.renderToString(t,{throwOnError:true,output:'mathml'})}catch(e){no(w,e.message.slice(0,140))}})};
+for(const u of UN){const S=BL[u.id].map(s=>s[0]),q=QS[u.id].split(' ');if(q.length!=4||q.some(x=>!S.includes(x)))no('sections',u.id,S,q);
+for(const s of BL[u.id]){s[3].forEach(t=>tex(t,u.id+s[0]));if(s[4])tex('$'+s[4]+'$',u.id+s[0]);if(s[3].some(t=>!t))no('empty',u.id,s[0]);const pg=(BM[u.c]?BM[u.c].s[u.id]:RD[u.id]).map(x=>x[1]);if(!pg.includes(s[2]))console.log('page not in reader list',u.id,s[0],s[2])}
+for(let i=0;i<400;i++){const g=BP[u.id]();tex(g.q,u.id+' q');tex(g.x,u.id+' x');if(!S.includes(g.s))no('sec',u.id,g.s);if(/NaN|undefined|Infinity/.test(JSON.stringify(g))||g.p.some(p=>!isFinite(p[1])||p.length<3)){no('BAD',u.id,JSON.stringify(g));break}}}
+console.log('book check: bad',bad);if(process.argv[2])for(const u of UN){const g=BP[u.id]();console.log(u.id,g.q,'\n   ',g.p.map(p=>p[0]+' = '+(+p[1].toPrecision(4))).join(' | '))}

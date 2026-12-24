@@ -5,7 +5,7 @@ play(){if(pl.on){stopTalk();scene()}else{if(pl.end)pl.i=0;play();scene()}},scene
 more(v,b){const l=[...document.querySelectorAll('.eg li')].find(x=>x.hidden);if(l)l.hidden=false;if(!document.querySelector('.eg li[hidden]'))b.hidden=true},
 practice:()=>start('practice',uh()),async test(v,b){b.disabled=true;await start('test',uh())},
 async fresh(v,b){const id=uh();b.disabled=true;$('#busy').textContent='Writing new questions. This can take up to a minute.';try{const f=await fresh(id,4);if(location.hash=='#unit-'+id)go('practice',mix(f),'New questions','unit-'+id)}catch(e){b.disabled=false;const w=$('#busy');if(w)w.textContent=aiErr(e)}},
-pick(v){Q.sel=+v;render()},sure(v){const t=$('#ans');if(t)Q[Q.list[Q.i].ex?'text':'val']=t.value;Q.sure=+v;render()},check:submit,next:step,self:v=>finish(v=='1'),quit(){const b=Q.back;Q=null;location.hash=b},
+pick(v){Q.sel=+v;render()},sure(v){if(Q.list[Q.i].parts)Q.vals=Q.list[Q.i].parts.map((_,i)=>$('#p'+i).value);const t=$('#ans');if(t)Q[Q.list[Q.i].ex?'text':'val']=t.value;Q.sure=+v;render()},check:submit,next:step,self:v=>finish(v=='1'),quit(){const b=Q.back;Q=null;location.hash=b},
 bad(){const q=Q.list[Q.i],s=structuredClone(US(q.u)),m=s.m[q.m];put(q.id,{...D[q.id],bad:1});if(m){m.n--;if(Q.ok)m.ok--;if(m.n<=0)delete s.m[q.m]}put('u-'+q.u,s);Q.res[Q.i].ok=true;step()},
 async mic(v,b){if(micOff){const f=micOff;micOff=null;f();return}const t=$('#'+v);let base=t.value?t.value+' ':'';const o1=dict.onPartial(e=>{t.value=base+e.text}),o2=dict.onFinal(e=>{base+=e.text+' ';t.value=base}),o3=dict.onState(e=>{if(e.state=='idle'&&micOff){micOff=null;end()}}),lab=b.textContent,end=()=>{setTimeout(()=>{o1();o2();o3()},600);b.textContent=lab;if(v=='ct')draft.t=t.value};b.textContent='Stop listening';micOff=()=>{dict.stop().catch(()=>{}).then(end)};try{await dict.start()}catch(e){micOff=null;end();b.textContent=e.code=='not_granted'?'Microphone is off':lab}},
 async addclass(v,b){const t=$('#ct').value.trim(),c=$('#cc').value,date=$('#cd').value||ds(),w=$('#busy');if(t.length<10){w.textContent='Add a sentence about what was covered.';return}const id='c-'+Date.now(),o={c,date,text:t.slice(0,20000),at:Date.now()};put(id,o);draft={c,t:''};if(!sample){render();return}b.disabled=true;w.textContent='Saved. Matching it to your topics.';
@@ -15,7 +15,7 @@ async week(v,b){b.disabled=true;$('#wbusy').textContent='Connecting this week’
 document.addEventListener('click',e=>{const l=e.target.closest('[data-learn]');if(l)tab[l.dataset.learn]='learn';const b=e.target.closest('[data-a],[data-h]');if(!b||b.disabled)return;b.dataset.h?location.hash=b.dataset.h:A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('input',e=>{if(e.target.id=='sl')$('#xp').innerHTML=V[uh()](e.target.value/100);if(e.target.id=='ct')draft.t=e.target.value});
 document.addEventListener('change',e=>{const t=e.target;if(t.id=='cc')draft.c=t.value;if(t.id=='goal')put('settings',{...SET(),goal:+t.value});if(t.dataset.x)put('settings',{...SET(),exams:{...SET().exams,[t.dataset.x]:t.value}})});
-document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='ans'&&e.target.tagName=='INPUT'){e.preventDefault();submit()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='ans'||/^p\d$/.test(e.target.id))&&e.target.tagName=='INPUT'){e.preventDefault();submit()}});
 addEventListener('hashchange',()=>{if(micOff){micOff();micOff=null}render();scrollTo(0,0)});
 globalThis.__t={calc,draw,parse,close,D:()=>D,Q:()=>Q};
 render();

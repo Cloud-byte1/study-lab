@@ -11,13 +11,14 @@ Each topic has five steps: Watch, Learn, Read, Practice, Prove it. Reviews come 
 Edit the files in `src/`, then:
 
 ```bash
-node check.js   # checks every question, equation and diagram
+node check.js && node check2.js   # checks every question, equation and diagram
 node build.js   # writes index.html (website) and claude.html (version for Claude)
 ```
 
 | File | What it holds |
 |---|---|
 | `src/mat.js`, `src/num.js`, `src/ode.js` | Lessons, worked examples, questions |
+| `src/book.js` | Lessons by textbook section, and full problems |
 | `src/media.js` | Lecture videos, readings, path sections |
 | `src/viz.js` | Diagrams |
 | `src/engine.js` | Questions, mastery, spacing, AI prompts |
