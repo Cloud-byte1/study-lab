@@ -1,3 +1,4 @@
+let knownBook=()=>null;
 /* Lessons laid out by textbook section, and multi-part problems in each book's style.
    Section names, equation numbers and page numbers are references. All wording, numbers and problems here are original.
    BL: [section, title, page, text (number = reuse that lesson paragraph), equation, equation number] */

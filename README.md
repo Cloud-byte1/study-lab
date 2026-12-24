@@ -1,36 +1,34 @@
 # Study lab
 
-A daily study site for Materials Science (EML 3234), Numerical Methods (EGN 3454) and Differential Equations (MAP 2302).
+A study site for Materials Science, Numerical Methods and Differential Equations: https://cloud-byte1.github.io/study-lab/
 
-**Site:** https://cloud-byte1.github.io/study-lab/
+- **Courses:** units, lessons, practice, quizzes, unit tests and a course challenge. Four skills per lesson, five mastery levels.
+- **Study room:** class notes, study guides and homework become a lesson with practice.
+- **Homework:** due dates from a Canvas calendar feed.
+- **AI (Gemini, with your own key):** writes new questions from the textbook pages, leans toward what the professor stresses, grades work, plans the day.
+- **Account (Supabase):** progress, notes and files, private to each person.
 
-Each topic has five steps: Watch, Learn, Read, Practice, Prove it. Reviews come back after 1, 3, 7, 16 and 35 days, or sooner before an exam.
-
-## Change something
-
-Edit the files in `src/`, then:
-
-```bash
-node check.js && node check2.js   # checks every question, equation and diagram
-node build.js   # writes index.html (website) and claude.html (version for Claude)
-```
+## Files
 
 | File | What it holds |
-|---|---|
-| `src/mat.js`, `src/num.js`, `src/ode.js` | Lessons, worked examples, questions |
+| --- | --- |
+| `src/mat.js`, `src/num.js`, `src/ode.js` | Lessons and built-in questions |
 | `src/book.js` | Lessons by textbook section, and full problems |
-| `src/media.js` | Lecture videos, readings, path sections |
-| `src/viz.js` | Diagrams |
-| `src/engine.js` | Questions, mastery, spacing, AI prompts |
-| `src/views.js`, `src/style.css` | Screens and design |
-| `src/web.js` | Gemini, speech and book storage for the website |
+| `src/media.js` | Videos, free readings, textbook page numbers |
+| `src/bank.js` | Cuts real problems out of the learner's own PDF, in the browser |
+| `src/ai.js` | Everything the AI does |
+| `src/session.js` | Practice, quizzes, mastery |
+| `src/cloud.js` | Sign-in, sync, files, Canvas |
+| `src/views.js`, `src/events.js`, `src/boot.js`, `src/style.css` | Pages, buttons, start-up, looks |
+| `supabase/` | Database rules and the Canvas function |
 
-## Privacy
+## Build
 
-There is no server. Progress, the Gemini key and any PDF you add stay in your browser. Never commit a key or a copyrighted textbook to this repo, because it is public.
+```
+node check.js && node check2.js   # checks every question, equation and diagram
+node build.js                     # writes index.html
+```
 
-## Credits
+No keys, notes or copyrighted books belong in this repo. The Supabase key in `src/cloud.js` is the public one; the database rules do the protecting.
 
-- `books/notes-on-diffy-qs.pdf`: *Notes on Diffy Qs* by Jiří Lebl, version 6.12, dual licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is an **unofficial rebuild**: compiled from the [source](https://github.com/jirilebl/diffyqs) with different fonts and link styling, plus a notice on the copyright page. The official version is at [jirka.org/diffyqs](https://www.jirka.org/diffyqs/).
-- `vendor/`: [KaTeX](https://katex.org) (MIT) and [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0).
-- Lectures are embedded from YouTube and belong to their creators.
+*Notes on Diffy Qs* by Jiří Lebl is included under CC BY-SA 4.0 as an unofficial rebuild. KaTeX, PDF.js and supabase-js are in `vendor/` under their own licenses.
