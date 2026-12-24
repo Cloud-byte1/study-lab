@@ -22,6 +22,6 @@ const offFs=()=>{const p=$('#pdf.fs');document.body.classList.remove('lock');if(
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)offFs();else setTimeout(drawPage,150)});addEventListener('hashchange',()=>document.body.classList.remove('lock'));let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#cv'))drawPage()},200)});
 document.addEventListener('keydown',e=>{if(!$('#cv')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();A.pg(e.key=='ArrowRight'?1:-1)}else if(e.key=='Escape'&&!document.fullscreenElement)offFs()});
 D=LJ(LS,{});sample=gemini();tts=webTTS();dict=webDict();for(const c in C)if(D['bk-'+c])mine[c]={name:D['bk-'+c].name,pages:D['bk-'+c].pages};
-shell();render();cloud();
+shell();render();cloud();initFold();
 (async()=>{let n=0;for(const c of Object.keys(C)){const b=await idb('readonly',s=>s.get(c)).catch(()=>null);if(b){mine[c]={name:b.name,pages:b.pages};n++}}if(n&&calm())render();if(n)syncBooks()})();
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(location.hash=='#settings')render()});

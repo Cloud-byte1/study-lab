@@ -19,7 +19,7 @@ begin new.updated_at = now(); return new; end $$;
 create trigger docs_touch before update on public.docs for each row execute function public.touch_updated_at();
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('library', 'library', false, 52428800, array['application/pdf','image/png','image/jpeg','image/webp','text/plain']);
+values ('library', 'library', false, 52428800, array['application/pdf','image/png','image/jpeg','image/webp','image/heic','image/heif','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.presentationml.presentation']);
 create policy "read own files"   on storage.objects for select to authenticated using (bucket_id = 'library' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "add own files"    on storage.objects for insert to authenticated with check (bucket_id = 'library' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy "change own files" on storage.objects for update to authenticated using (bucket_id = 'library' and (storage.foldername(name))[1] = (select auth.uid())::text) with check (bucket_id = 'library' and (storage.foldername(name))[1] = (select auth.uid())::text);

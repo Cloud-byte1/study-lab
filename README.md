@@ -5,7 +5,7 @@ A study site for Materials Science, Numerical Methods and Differential Equations
 - **Courses:** units, lessons, practice, quizzes, unit tests and a course challenge. Four skills per lesson, five mastery levels.
 - **Study room:** class notes, study guides and homework become a lesson with practice.
 - **Plan:** a syllabus becomes class times, exams, a daily schedule and a readiness score per exam.
-- **Homework:** due dates from a Canvas calendar feed.
+- **Homework:** due dates from a Canvas calendar feed, and a folder of Canvas downloads that sorts itself into classes.
 - **AI (Gemini, with your own key):** writes new questions from the textbook pages, leans toward what the professor stresses, grades work, plans the day.
 - **Account (Supabase):** progress, notes and files, private to each person.
 
@@ -18,6 +18,7 @@ A study site for Materials Science, Numerical Methods and Differential Equations
 | `src/media.js` | Videos, free readings, textbook page numbers |
 | `src/bank.js` | Cuts real problems out of the learner's own PDF, in the browser |
 | `src/ai.js` | Everything the AI does |
+| `src/inbox.js` | Canvas folder: reads, sorts and builds lessons from downloaded files |
 | `src/plan.js` | Syllabus, daily schedule, exam readiness |
 | `src/session.js` | Practice, quizzes, mastery |
 | `src/cloud.js` | Sign-in, sync, files, Canvas |

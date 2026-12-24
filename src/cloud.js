@@ -6,7 +6,7 @@ let dirty=LJ('sl-dirty',{});
 const setNet=s=>{net=s;const e=$('#net');if(e)e.textContent=me?{ok:'Saved',wait:'Saving',off:'Not saved yet'}[s]||'Saved':'Sign in'};
 const total=o=>Object.values(o?.m||{}).reduce((a,m)=>a+(m.n||0),0);
 /* two devices changed the same thing: keep the one with more work in it, otherwise the later one */
-const pick=(id,a,b)=>id.startsWith('u-')?(total(a)>=total(b)?a:b):id.startsWith('d-')?((a.n||0)>=(b.n||0)?a:b):(a.at||0)>=(b.at||0)?a:b;
+const pick=(id,a,b)=>id=='inbox'?mergeBox(a,b):id.startsWith('u-')?(total(a)>=total(b)?a:b):id.startsWith('d-')?((a.n||0)>=(b.n||0)?a:b):(a.at||0)>=(b.at||0)?a:b;
 function touch(id){dirty[id]=Date.now();SJ('sl-dirty',dirty);if(me){setNet('wait');clearTimeout(ftm);ftm=setTimeout(push,700)}}
 async function push(){if(!me||!sb||pushing)return;const ids=Object.keys(dirty);if(!ids.length){setNet('ok');return}pushing=1;const snap={...dirty};try{const up=ids.filter(i=>D[i]),rm=ids.filter(i=>!D[i]);
  for(let i=0;i<up.length;i+=40){const{error}=await sb.from('docs').upsert(up.slice(i,i+40).map(id=>({user_id:me.id,id,data:D[id]})));if(error)throw error}
@@ -21,7 +21,7 @@ async function pull(first){if(!me)return;const R={};for(let a=0;;a+=1000){const{
  if(first&&LSG('gemini-key')&&!x)saveSecret('x-gemini',{key:LSG('gemini-key'),model:LSG('gemini-model')});push();return ch}
 const saveSecret=async(id,data)=>{if(!me)return;data?await sb.from('docs').upsert({user_id:me.id,id,data}):await sb.from('docs').delete().eq('id',id)};
 const calm=()=>!['session','add','signin'].includes(location.hash.slice(1).split('-')[0])&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&!pl.on&&!$('#pdf')&&!$('.askb .an');
-async function signedIn(u){if(me?.id==u.id)return;const was=LSG('sl-owner');if(was&&was!=u.id){D={};dirty={};mirror();SJ('sl-dirty',{})}me=u;setNet('wait');shell();try{await pull(was!=u.id);LSS('sl-owner',u.id);setNet('ok')}catch{setNet('off')}if(location.hash=='#signin'&&!recover)location.hash='home';else if(calm())render();syncBooks();loadCanvas()}
+async function signedIn(u){if(me?.id==u.id)return;const was=LSG('sl-owner');if(was&&was!=u.id){D={};dirty={};mirror();SJ('sl-dirty',{})}me=u;setNet('wait');shell();try{await pull(was!=u.id);LSS('sl-owner',u.id);setNet('ok')}catch{setNet('off')}if(location.hash=='#signin'&&!recover)location.hash='home';else if(calm())render();syncBooks();loadCanvas();setTimeout(()=>{if(sample&&!fold.h)intake([],true)},9000)}
 /* textbooks: a copy in this browser for speed, and one in your private storage so other devices can open it */
 const bpath=c=>`${me.id}/books/${c}.pdf`;let upl='';
 async function syncBooks(){if(!me)return;for(const c in C){if(D['bk-'+c]||!mine[c])continue;try{const b=await idb('readonly',s=>s.get(c));if(!b)continue;upl=`Saving ${known(c)?.n||b.name} to your account.`;const w=$('#busy');if(w&&location.hash=='#books')w.textContent=upl;const{error}=await sb.storage.from('library').upload(bpath(c),b.blob,{upsert:true,contentType:'application/pdf'});if(error)throw error;put('bk-'+c,{name:b.name,pages:b.pages,size:b.blob.size,at:Date.now()});upl=''}catch(e){upl=/exceed|large|413/i.test(e?.message||'')?`${mine[c].name} is over 50 MB, so it stays in this browser only.`:`${mine[c].name} is not saved to your account yet. It will try again next time.`}}if(location.hash=='#books')render()}
