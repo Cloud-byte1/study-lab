@@ -12,7 +12,7 @@ async savekey(v,b){const k=$('#gk').value.trim(),w=$('#busy');if(!k){w.textConte
 rmkey(){LSS('gemini-key','');LSS('gemini-model','');sample=null;render()},
 export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'study-lab',D})],{type:'application/json'}));a.download='study-lab-backup-'+ds()+'.json';a.click()}});
 async function addBooks(fs,c0){const say=t=>{const w=$('#busy');if(w)w.textContent=t},bad=[];let n=0;for(const f of fs){say(`Saving ${f.name} in this browser.`);let pages=0;try{const d=await (await pdfLib()).getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;pages=d.numPages;d.destroy()}catch{bad.push(f.name+' could not be read as a PDF.');continue}
-const c=c0||Object.keys(BM).find(k=>BM[k].pages==pages);if(!c){bad.push(`${f.name} is not one of the two books this site knows. Add it under its class below.`);continue}
+const c=c0||Object.keys(BM).find(k=>BM[k].pages==pages);if(!c){bad.push(`${f.name} is not one of the books this site knows. Add it under its class below.`);continue}
 try{await idb('readwrite',s=>s.put({name:f.name,blob:f,pages},c));mine[c]={name:f.name,pages};delete bdoc[c];if(bv.src=='my')bv.doc=null;n++}catch{bad.push('This browser could not store '+f.name+'. It may be out of space.')}}
 if(n){navigator.storage?.persist?.();render()}say([n?`${n==1?'Book':n+' books'} added.`:'',...bad].join(' '))}
 for(const ev of['dragover','drop'])document.addEventListener(ev,e=>{if(!WEB||location.hash!='#books'||!e.dataTransfer?.types.includes('Files'))return;e.preventDefault();$('#drop')?.classList.toggle('on',ev=='dragover');if(ev=='drop')addBooks([...e.dataTransfer.files])});
