@@ -10,7 +10,7 @@ let D={},sample=null,tts=null,dict=null;
 const LS='study-lab-v1',mirror=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch{warn('This browser is out of space. Sign in so your work is saved to your account.')}};
 const put=(id,o)=>{D[id]=o;mirror();touch(id)},del=id=>{delete D[id];mirror();touch(id)};
 const warn=t=>{const w=$('#warn');w.hidden=!t;w.firstElementChild.textContent=t};
-const US=id=>{const s=D['u-'+id]||{box:-1,due:'',m:{},seen:{},w:0,r:0};if(s.sk)return s;const sk={};for(const k in s.m)sk[SKM[k]]=Math.max(sk[SKM[k]]||0,s.m[k].l?2:1);if(s.test)for(const k of SKS)sk[k]=3;return{...s,sk}},SET=()=>({goal:12,exams:{},...D.settings}),DAY=(d=ds())=>D['d-'+d]||{n:0,ok:0};
+const US=id=>{const s=D['u-'+id]||{box:-1,due:'',m:{},seen:{},w:0,r:0};if(s.sk)return s;const sk={};for(const k in s.m)sk[SKM[k]]=Math.max(sk[SKM[k]]||0,s.m[k].l?2:1);if(s.test)for(const k of SKS)sk[k]=3;return{...s,sk}},SET=()=>{const s={exams:{},...D.settings},x={};for(const c of ['mat','num','ode']){const e=(D['syl-'+c]?.exams||[]).map(e=>e.date).filter(d=>d>=ds()).sort()[0];if(e)x[c]=e}return{...s,exams:{...s.exams,...x}}},DAY=(d=ds())=>D['d-'+d]||{n:0,ok:0};
 const all=p=>Object.entries(D).filter(([k])=>k.startsWith(p)).map(([k,v])=>({id:k,...v}));
 /* mastery, the way Khan Academy does it: four skills per lesson, five levels, and only mixed work gets you to the top */
 const SKS=['c','n','f','e'],SKN={c:'Concepts',n:'Calculations',f:'Full problems',e:'Explain it'},SKM={P:'c',F:'c',T:'c',B:'c',C:'n',S:'f',K:'f',E:'e'},LN=['Not started','Attempted','Familiar','Proficient','Mastered'],PT=[0,0,50,80,100];
